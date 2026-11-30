@@ -5,6 +5,7 @@ struct AICommandSection: View {
     @Environment(VisibilityStore.self) private var visibility
     @Environment(AISettingsStore.self) private var settings
     @Environment(AppCore.self) private var core
+    @Environment(MainAppLink.self) private var mainApp
     @State private var editor: AICommandEditorTarget?
 
     var body: some View {
@@ -52,7 +53,7 @@ struct AICommandSection: View {
                     message: "Its global shortcut and launcher references will also be removed.",
                     symbol: "trash", confirmTitle: "Delete", confirmRole: .destructive)
             else { return }
-            core.aiChatCoordinator.deleteCustomAICommand(id: command.id)
+            mainApp.send(.deleteCustomAICommand(command.id))
         }
     }
 

@@ -76,3 +76,6 @@ website/.dev.vars
 
 # Local OMP configuration and skills
 /.omp/
+
+# A signer's own build settings: identity, team, iCloud entitlements, profile.
+Config/Local.xcconfig

@@ -55,7 +55,7 @@ enum ReleaseFeed {
     private static func asset(
         from assets: [Entry.Asset], for architecture: ReleaseArchitecture
     ) -> Entry.Asset? {
-        let zips = assets.filter { $0.name.hasSuffix(".zip") }
+        let zips = assets.filter { $0.name.hasSuffix(".zip") && !$0.name.contains("-Handoff") }
         let universal = zips.first { $0.name.contains(universalMarker) }
         switch architecture {
         case .intel: return universal

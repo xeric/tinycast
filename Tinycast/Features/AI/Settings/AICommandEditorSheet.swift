@@ -47,17 +47,12 @@ struct AICommandEditorSheet: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                 Text("Model")
                     .font(.callout.weight(.medium))
-                Picker("Model", selection: $model) {
-                    Text(defaultModelTitle)
-                        .tag(nil as AIModelSelection?)
-                    ForEach(core.aiChatCoordinator.modelOptions) { option in
-                        Text("\(option.title) — \(option.sourceTitle)")
-                            .tag(Optional(option.selection))
-                    }
-                }
+                AIModelSelectionRows(
+                    selection: model, inheritedTitle: defaultModelTitle,
+                    showsSourceInOptionTitle: true, select: { model = $0 },
+                    modelLabel: { Text("Model") },
+                    effortLabel: { Text("Reasoning effort") })
                 .labelsHidden()
-                .pickerStyle(.menu)
-                .frame(maxWidth: .infinity, alignment: .leading)
             }
 
             VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
