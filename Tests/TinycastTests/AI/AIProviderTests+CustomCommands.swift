@@ -149,10 +149,10 @@ extension AIProviderTests {
         let store = AISettingsStore(defaults: scratch.defaults)
         var notifications = 0
         store.onCustomCommandsChange = { _ in notifications += 1 }
-        #expect(throws: { error in
-            (error as? CustomAICommandValidationError)?.errorDescription == message
-        }) {
+        #expect {
             try store.addCustomCommand(CustomAICommand(name: name, prompt: prompt))
+        } throws: { error in
+            (error as? CustomAICommandValidationError)?.errorDescription == message
         }
         #expect(store.customCommands.isEmpty)
         #expect(scratch.defaults.data(forKey: AppSettingsKey.aiCustomCommands.rawValue) == nil)
@@ -165,13 +165,13 @@ extension AIProviderTests {
         let scratch = try ScratchDefaults("ai-custom-commands")
         let store = AISettingsStore(defaults: scratch.defaults)
         let issue = try #require(AICommandTemplate(prompt).issue)
-        #expect(throws: { error in
+        #expect {
+            try store.addCustomCommand(CustomAICommand(name: "Translate", prompt: prompt))
+        } throws: { error in
             guard let validation = error as? CustomAICommandValidationError,
                 case .invalidArguments(let message) = validation
             else { return false }
             return message == issue.localizedDescription
-        }) {
-            try store.addCustomCommand(CustomAICommand(name: "Translate", prompt: prompt))
         }
         #expect(store.customCommands.isEmpty)
         #expect(scratch.defaults.data(forKey: AppSettingsKey.aiCustomCommands.rawValue) == nil)
@@ -182,11 +182,11 @@ extension AIProviderTests {
         let scratch = try ScratchDefaults("ai-custom-commands")
         let store = AISettingsStore(defaults: scratch.defaults)
         let saved = try store.addCustomCommand(CustomAICommand(name: "Translate", prompt: "Hello"))
-        #expect(throws: {
+        #expect {
+            try store.addCustomCommand(CustomAICommand(name: " translate ", prompt: "Different"))
+        } throws: {
             ($0 as? CustomAICommandValidationError)?.errorDescription
                 == "An AI command with this name already exists."
-        }) {
-            try store.addCustomCommand(CustomAICommand(name: " translate ", prompt: "Different"))
         }
         #expect(store.customCommands == [saved])
         #expect(AISettingsStore(defaults: scratch.defaults).customCommands == [saved])
@@ -200,11 +200,11 @@ extension AIProviderTests {
         let second = try store.addCustomCommand(CustomAICommand(name: "Summarize", prompt: "Summary"))
         var edited = second
         edited.name = "TRANSLATE"
-        #expect(throws: {
+        #expect {
+            try store.updateCustomCommand(edited)
+        } throws: {
             ($0 as? CustomAICommandValidationError)?.errorDescription
                 == "An AI command with this name already exists."
-        }) {
-            try store.updateCustomCommand(edited)
         }
         #expect(store.customCommands == [first, second])
         #expect(AISettingsStore(defaults: scratch.defaults).customCommands == [first, second])
