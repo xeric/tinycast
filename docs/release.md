@@ -21,14 +21,21 @@ each name, so the light pills under the labels make it draw dark text. The `.DS_
 the background names the image's own volume, so the layout must happen on the mounted image, not
 on the staging folder.
 
-This fork's local 0.17.0 builds retain `com.tinycast.app`, the `.dev` channel and corresponding helper
+This fork's local 0.19.1 builds retain `com.tinycast.app`, the `.dev` channel and corresponding helper
 identities, with the existing `Tinycast Self-Signed` certificate. They merge upstream main
-`ea30b309809b1337a7716c4239a28a119d831fc5`, one commit after stable tag `v0.17.0`
-(`c2690533874e22df6bef89e8288b2e4e246bc258`), so they are not the official release's exact source.
+`fc3eb71a783d46f4b94f34475325243319b71151`, four commits after stable tag `v0.19.1`
+(`01d992663d7dab0f1df6f64e273762d9d843ae27`), so they are not the official release's exact source.
 Only verified code is pushed: no tags, Releases, uploads or production install. Local signing claims
 no iCloud entitlement or profile, so iCloud Sync is unavailable; upstream's committed profiles belong
 to its successor App IDs and must not be used for the legacy fork. No handoff payload or migration
 is bundled. See [updates.md](features/updates.md#channel-and-version) for the unchanged updater boundary.
+
+The fork adopts upstream's hosted Swift Testing target rather than retaining standalone harnesses.
+Custom AI command CRUD and cross-process reload, output-only replies, required arguments and pinned
+routes remain covered alongside upstream suites. Local artifacts go into a fresh dated `build/`
+subdirectory; prior apps, DMGs and verification evidence are preserved. If this Mac cannot create the
+styled `diskutil` image, use `hdiutil` with the signed app and an `/Applications` link: that local DMG
+has a standard HFS+ layout without the custom background or icon positions.
 
 ## Signing & Gatekeeper
 
